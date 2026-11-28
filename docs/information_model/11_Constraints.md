@@ -179,7 +179,7 @@ construct is included in the list of constructs that are `excluded`.
 
 `MemberSelection` allows for two alternative ways of specifying value subsets:
 
-1. Through a `(Member)Value` with its value being of type string, which must be 
+1. Through one or more `(Member)Value`s with their value being of type string, which must be 
     consistent with the `Representation` declared for the `Component` in the
     `DataStructureDefinition` (Dimension, Data Attribute or Measure) or
     `MetadataStructureDefinition` (`MetadataAttribute`). Note that in all cases
@@ -236,7 +236,7 @@ For further restrictions on the usage of the above mentioned properties, see the
 |  | `+component` | Association to the `ComponentValue`s, the selection of a value subset for Data Attributes, Metadata Attributes and Measures. This serves to state that for the key which defines the region, the components that are specified here have or do not have (depending on the include attribute of the value set) the values provided. It is possible to provide a component reference without specifying values, for the purpose of stating the component is absent (include = false) or present with an unbounded set of values. As opposed to key components, which are assumed to be wild carded if absent, no assumptions are made about the absence of a component. Only components which are explicitly stated to be present or absent from the region will be known. All unstated components for the set cannot be assumed to be absent or present. |
 |  | `validFrom` | A `StandardTimePeriodType`. Point in time from which the Region Key is valid. |
 |  | `validTo` | A `StandardTimePeriodType`. Point in time from which the Region Key is superseded. |
-| `DataKey` | Inherits from `Region`. | The values of a key in a data set. The Data Key is always considered included in the constraint definition (include=true). |
+| `DataKey` | Inherits from `Region`. | The values of a key in a data set. The Data Key is always considered included in the constraint definition (`include`=`true`). |
 | `CubeRegion` | Inherits from `Region`. | A set of Components and their values that defines a subset or "slice" of the total range of possible content of a data structure to which the Constrainable Artefact is linked. |
 | `MetadataTargetRegion` | Inherits from `Region`. | A set of Components and their values that defines a subset or "slice" of the total range of possible content of a metadata structure to which the Constrainable Artefact is linked. It does not allow for `KeyValue`s. |
 | `MemberSelection` | Abstract class. Sub classes are: `KeyValue`, `ComponentValue` | A set of permissible values for one component. |
@@ -248,7 +248,7 @@ For further restrictions on the usage of the above mentioned properties, see the
 |  | `validFrom` | A `StandardTimePeriodType`. Point in time from which the member selection is valid. In `KeyValue`s of `DataKey`s, `validFrom` is not allowed. |
 |  | `validTo` | A `StandardTimePeriodType`. Point in time from which the member selection is superseded. In `KeyValue`s of `DataKey`s, `validTo` is not allowed.  |
 | `KeyValue` | Inherits from `MemberSelection`. | The identification and values of a Dimension Component of the key. Within `DataKey`s, these values are always considered included (`include`=`true`) and `timeRange`, `validFrom` and `validTo` are not allowed. |
-| `ComponentValue` | Inherits from `MemberSelection`. | The value subset for Attribute and Measure Components. Within `DataKey`s, the properties `validFrom` and `validTo` are not allowed. |
+| `ComponentValue` | Inherits from `MemberSelection`. | The value subset for Data Attribute, Metadata Attribute and Measure Components. Within `DataKey`s, the properties `validFrom` and `validTo` are not allowed. |
 | `(Member)Value` |  | A collection of values for the `MemberSelection`s that, combined with other `MemberSelection`s, comprise the value content of the region. |
 |  | `value` | A value of the member. It may be wildcarded by the character '%'. |
 |  | `cascadeValues` | Indicates that the child nodes of the member are included in the `MemberSelection` (e.g., child codes). Not allowed within `KeyValue`s of `DataKey`s. |
