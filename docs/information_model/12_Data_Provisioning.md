@@ -110,8 +110,4 @@ metadata registration
 |  | `format` | The SDMX media type of the file, using the same syntax as the SDMx-REST HTTP Accept header (e.g. `application/vnd.sdmx.data+json;version=2.1.0` or `application/vnd.sdmx.metadata+json;version=2.1.0`). The format is optional for compatibility with SDMX 3.0, where only the URL of a file data source was provided. The format must be provided for each file when more than one file is registered. |
 | `SdmxApi` |  | Describes an SDMx-REST API, in terms of its entry point and the version of the SDMx-REST specification that the API complies with. Where more than one API is provided, each provides access to the same content. |
 |  | `entryPoint` | Contains the URL of the SDMx-REST API entry point. |
-|  | `sdmxApiVersion` | The version of the SDMx-REST API specification 
-to which the server's implemented functionality conforms. 
-The version is expressed as major.minor, i.e. the code of a release 
-of the SDMX REST API without the leading "v" and the patch number 
-(e.g. `1.5`, `2.1` or `2.2`, from the releases v1.5.0, v2.1.0 and v2.2.2). |
+|  | `sdmxApiVersion` | The version of the SDMx-REST API specification to which the server's implemented functionality conforms. The version is expressed as major.minor, i.e. the code of a release of the SDMX REST API without the leading "v" and the patch number (e.g. `1.5`, `2.1` or `2.2`, from the releases v1.5.0, v2.1.0 and v2.2.2). |
