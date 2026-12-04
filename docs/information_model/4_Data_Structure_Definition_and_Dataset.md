@@ -308,6 +308,18 @@ is specified in the `MetadataStructureDefinition`s.
 A `DataStructureDefinition` can be extended to form a derived
 `DataStructureDefinition`. This is supported in the `StructureMap`.
 
+A `DataStructureDefinition` is allowed to contain only a
+sub-set of the `Dimension`s that are defined in the maintained artefact. 
+If such a `DataStructureDefinition` is disseminated with a sub-set of the 
+Dimensions then the fact that this is a sub-set is 
+denoted by setting the `isPartial` attribute to "true".
+
+A “partial” `DataStructureDefinition` cannot be maintained independently in its
+partial form, but would be part of the response for a query for a dataflow and descendants with a `isPartial` parameter. It would only include the dimensions that the Dataflow uses, 
+and in turn only include the related Concepts, Codelists, Groups and Attributes. 
+This is also the case when querying for a schema for the Dataflow 
+with a structural metadata output.
+
 ####  Definitions
 
 | Class | Feature | Description |
@@ -320,6 +332,7 @@ A `DataStructureDefinition` can be extended to form a derived
 |  | `/grouping` | An association to a set of metadata concepts `GroupDimensionDescriptor`, `DimensionDescriptor`, `AttributeDescriptor`, `MeasureDescriptor`) that have an identified structural role in a `DataStructureDefinition`. |
 |  | `/metadata` | An association to one or more `MetadataStructureDefinition`s that extend the `DataStructureDefinition` in order to use their `MetadataAttribute` components. |
 |  | `evolvingStructure` | An optional boolean property, defaulting to `false`. When `true` the DataStructureDefinition may have new Dimensions added without having to change its major version number.  |
+|  | `isPartial` | An optional boolean property, defaulting to `false`. When `true`, indicates that only the relevant portion of the data structure definition is being communicated. This is used in cases where a data structure definition is returned in the context of a dataflow which uses only a subset of its dimensions, e.g. when querying for a dataflow and its descendants, or for a schema for a dataflow. In this case, the dimensions not used by the dataflow, as well as any groups and attributes which are not relevant for the dataflow, may be omitted. |
 | `GroupDimensionDescriptor` | Inherits from `ComponentList` | A set of metadata concepts that define a partial key derived from the `DimensionDescriptor` in a `DataStructureDefinition`. |
 |  | `/components` | An association to the `Dimension` components that comprise the group. |
 | `DimensionDescriptor` | Inherits from `ComponentList` | An ordered set of metadata concepts that, combined, classify a statistical series, and whose values, when combined (the key) in an instance such as a data set, uniquely identify a specific observation. |
