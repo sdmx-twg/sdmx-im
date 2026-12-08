@@ -272,6 +272,10 @@ related to one of the following artefacts:
     of the `MeasureRelationship` defaults to a relationship to all
     `Measure`s.
 
+Note that when a Dataflow only uses a subset of Dimensions from the DSD, then 
+the attributes are attached only to those dimensions that are defined in the 
+`AttributeRelationship` and that are included in the dataflow definition as well.
+
 ![](media/image55.png)
 ![](media/sdmx_datastructure-attribute_relationship.svg)
 /// figure-caption
@@ -317,8 +321,7 @@ denoted by setting the `isPartial` attribute to "true".
 A “partial” `DataStructureDefinition` cannot be maintained independently in its
 partial form, but would be part of the response for a query for a dataflow and descendants with a `isPartial` parameter. It would only include the dimensions that the Dataflow uses, 
 and in turn only include the related Concepts, Codelists, Groups and Attributes. 
-This is also the case when querying for a schema for the Dataflow 
-with a structural metadata output.
+For example, an Attribute that is attached to a Dimension, or to a Group of Dimensions, may be omitted if the relevant Dimension or Dimensions are not included in the partial DataStructureDefinition as a result of the restrictions applied. Groups may likewise be omitted if they contain no Dimensions retained in the partial structure. This is also the case when querying for a schema for the dataflow using a structural metadata output.
 
 ####  Definitions
 
