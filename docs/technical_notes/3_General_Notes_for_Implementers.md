@@ -691,8 +691,8 @@ and `EXTENSION`, the first three parts being separated by a dot (`.`), the
 last two parts being separated by a hyphen (`-`):
 `MAJOR.MINOR.PATCH-EXTENSION`. All versions are ordered.
 
-The detailed rules for semantic versioning are listed in chapter 14 in
-the annex for “Semantic Versioning”. In short, they define:
+The detailed rules for semantic versioning are listed in the SDMX
+Semantic Versioning Guidelines. In short, they define:
 
 Given a version number `MAJOR.MINOR.PATCH` (without `EXTENSION`), when
 making changes to that semantically versioned SDMX artefact, then one
@@ -793,7 +793,7 @@ registry `"urn"` attribute has been provided, the registry can be used to
 supply the full details of the object.
 
 The detailed rules for dependency management and references are listed
-in chapter 14 in the annex for “Semantic Versioning”.
+in the SDMX Semantic Versioning Guidelines.
 
 In order to allow resolving the described new forms of dependencies, the
 SDMX 3.0 Rest API supports retrievals legacy-versioned, wildcarded and
