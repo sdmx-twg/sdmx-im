@@ -20,3 +20,6 @@ This document is organized into the following major parts:
     Definitions, and Metadata Sets.
 - Other structural artefacts of interest: Agencies, Concept Role,
     Constraint, Codelist.
+- A guide to Custom Structure Definitions and Custom Structure
+    Instances, which allow an Agency to define and maintain structures
+    of a type that does not exist in the SDMX Information Model.
