@@ -86,7 +86,7 @@ have the following attributes:
 - `+link`
 
 The multi-lingual name and description are provided by the relationship
-to `InternationalString` from `NameableArtefact`.
+to `LocalisedString` from `NameableArtefact`.
 
 ## Model - Relationship View
 
