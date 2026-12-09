@@ -117,7 +117,7 @@ attributes:
 - `+link`
 
 The multi-lingual name and description are provided by the relationship
-to `InternationalString` from `NameableArtefact`.
+to `LocalisedString` from `NameableArtefact`.
 
 The `VtlMapping` also has the attributes `vtlAlias` and `sdmxUrn` (see
 the [VTL Mapping Section](#vtl-mapping) below). The `VtlDataExtraction`,
