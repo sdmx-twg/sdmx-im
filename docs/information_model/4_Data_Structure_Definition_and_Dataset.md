@@ -272,9 +272,11 @@ related to one of the following artefacts:
     of the `MeasureRelationship` defaults to a relationship to all
     `Measure`s.
 
-Note that when a Dataflow only uses a subset of Dimensions from the DSD, then 
+Note that when a `Dataflow` only uses a subset of `Dimension`s from the DSD, then 
 the attributes are attached only to those dimensions that are defined in the 
-`AttributeRelationship` and that are included in the dataflow definition as well.
+`AttributeRelationship` and that are included in the dataflow definition as well. 
+An attributes remains valid in the DSD as long as it has at least one dimension 
+that the attribute relates to.
 
 ![](media/image55.png)
 ![](media/sdmx_datastructure-attribute_relationship.svg)
