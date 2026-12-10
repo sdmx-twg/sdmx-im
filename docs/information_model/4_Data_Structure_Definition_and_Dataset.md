@@ -321,9 +321,11 @@ Dimensions then the fact that this is a sub-set is
 denoted by setting the `isPartial` attribute to "true".
 
 A “partial” `DataStructureDefinition` cannot be maintained independently in its
-partial form, but would be part of the response for a query for a dataflow and descendants with a `isPartial` parameter. It would only include the dimensions that the Dataflow uses, 
-and in turn only include the related Concepts, Codelists, Groups and Attributes. 
-For example, an Attribute that is attached to a Dimension, or to a Group of Dimensions, may be omitted if the relevant Dimension or Dimensions are not included in the partial DataStructureDefinition as a result of the restrictions applied. Groups may likewise be omitted if they contain no Dimensions retained in the partial structure. This is also the case when querying for a schema for the dataflow using a structural metadata output.
+partial form, but would be part of the response for a query for a dataflow and descendants with a `isPartial` parameter. It would only include the dimensions that the Dataflow uses. 
+These dimensions keep their `order` values from the full DSD. Thus, if a dimension 
+in the middle is omitted then there will be a gap in the positions, which is thus expected.
+Note also that such DSDs need to include the related Concepts, Codelists, Groups and Attributes only. 
+For example, an Attribute that is attached to a Dimension, or to a Group of Dimensions, may be omitted if the relevant Dimension or Dimensions are not included in the partial `DataStructureDefinition` as a result of the restrictions applied. Groups may likewise be omitted if they contain no dimensions retained in the partial structure. This is also the case when querying for a schema for the dataflow using a structural metadata output.
 
 ####  Definitions
 
@@ -347,7 +349,7 @@ For example, an Attribute that is attached to a Dimension, or to a Group of Dime
 | `MeasureDescriptor` | Inherits from `ComponentList` | A metadata concept that defines the `Measure`s of a `DataStructureDefinition`. |
 |  | `/components` | An association to a `Measure` component. |
 | `DimensionComponent` | Inherits from `Component`<br>Sub class: `Dimension`, `TimeDimension` | An abstract class representing any component that can be used for identifying observations. |
-|  | `Order` | Specifies the order of the `DimensionComponent`s within the DSD. The property is used to indicate the position of the `DimensionComponent` and determines the key for identifying observations or series. The `TimeDimension`, when specified, must be the last within the `DimensionDescriptor`. |
+|  | `order` | Specifies the order of the `DimensionComponent`s within the DSD. The property is used to indicate the position of the `DimensionComponent` and determines the key for identifying observations or series. The `TimeDimension`, when specified, must be the last within the `DimensionDescriptor`. |
 | `Dimension` | Inherits from `DimensionComponent` | A metadata concept used (often together with other metadata concepts) to classify a statistical series, e.g., a statistical concept indicating a certain economic activity or a geographical reference area. |
 |  | `/role` | Association to the `Concept` that specifies the role that the `Dimension` plays in the `DataStructureDefinition`. |
 |  | `/conceptIdentity` | An association to the metadata concept which defines the semantic of the `Dimension`. |
