@@ -117,7 +117,6 @@ and Structure Definitions
 
 #### Structure Usage Model 
 
-![](media/image14.png)
 ![](media/sdmx_base-structure_usage.svg)
 /// figure-caption
 SDMX-IM of links from Structure Usage to Category
@@ -167,7 +166,6 @@ and wishes to make it available to an SDMX enabled community is called a
 Data Provider. In terms of the SDMX Information Model, the Data Provider
 is maintained in a Data Provider Scheme.
 
-![](media/image15.png)
 ![](media/sdmx_registry-data_provider.svg)XXXXXX
 /// figure-caption
 SDMX-IM of the Data Provider
@@ -177,7 +175,6 @@ Note that the Data Provider does not inherit the hierarchy association.
 The diagram below shows a logical schematic of the data model classes
 required to maintain provision agreements.
 
-![](media/image16.png)
 /// figure-caption
 Schematic of the Provision Agreement
 ///
@@ -185,7 +182,6 @@ Schematic of the Provision Agreement
 The diagram below is a logical representation of the data required in
 order to maintain Provision Agreements.
 
-![](media/image17.png)
 ![](media/sdmx_registry-provision_agreement.svg)
 /// figure-caption
 Logical class diagram of the information contained in the
@@ -256,7 +252,6 @@ constrained
 
 ### Data and Metadata Constraints: Model
 
-![](media/image19.png)
 ![](media/sdmx_registry-constrainable_relationship.svg)
 /// figure-caption
 Logical class diagram showing inheritance between and
@@ -340,7 +335,6 @@ following values:
 | Delete | Delete the existing Registration identified by the id in the, Registration of the `SubmitRegistrationRequest` |
 
 
-![](media/image21.png)
 ![](media/sdmx_registry-registration_request.svg)
 /// figure-caption
 Logical Class Diagram of Registration of Data and Metadata
@@ -408,7 +402,6 @@ possible when registering a batch of datasets, that the response will
 contain some successful and some failed statuses. The logical model for
 the `RegistrationResponse` is shown below:
 
-![](media/image22.png)
 ![](media/sdmx_registry-registration_response.svg)
 /// figure-caption
 Logical class diagram showing the registration response
@@ -440,7 +433,6 @@ the subscription. This is called a “notification”.
 
 ### Subscription Logical Class Diagram 
 
-![](media/image23.png)
 ![](media/sdmx_registry-subscription.svg)
 /// figure-caption
 Logical Class Diagram of the Subscription
@@ -577,7 +569,6 @@ or replacement of an existing registration or a new registration.
 
 ### Logical Class Diagram
 
-![](media/image24.png)
 ![](media/sdmx_registry-notification.svg)
 /// figure-caption
 Logical Class Diagram of the Notification

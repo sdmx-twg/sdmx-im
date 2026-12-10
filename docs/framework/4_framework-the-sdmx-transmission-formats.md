@@ -113,3 +113,11 @@ of the deprecation of the SOAP web services:
 
 - SDMX-ML Query messages
 - SDMX-ML Submit Structure Request messages
+
+### SDMX-PARQUET
+
+SDMX-Parquet is the Apache Parquet-based transmission format specification for exchanging data only. Version 1.0 is not defined for structural metadata or reference metadata.
+
+Parquet is an efficient, general-purpose, column-oriented file format used across a wide variety of platforms, technologies and environments.
+
+SDMX-Parquet is designed for data analytics use cases. It is a tabular ("SDMX flat") representation, optimised for storage and query performance, that can be read directly by widely used analytics tools. It complements SDMX-CSV, which remains the human-readable tabular format.

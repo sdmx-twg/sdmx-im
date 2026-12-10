@@ -22,7 +22,6 @@ enabling the mapping of `ABX` to `XAB` and `ABY` to `YAB`.
 The absence of an output for an input is interpreted as ‘no output value
 for the given source value(s)’.
 
-![](media/image66.png)
 ![](media/sdmx_mapping-item_scheme_map.svg)
 /// figure-caption | 40
 Item Scheme Map
