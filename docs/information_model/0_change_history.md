@@ -473,12 +473,14 @@ Changed Maintainable Artefacts
 - Annotation's `url`(s) are replaced by `+links`, which aligns with the HATEOS principles. This was already available in SDMX-JSON.
 - IdentifiableArtefact's property `uri` is replaced by `+links`, which aligns with the HATEOS principles. This was already available in SDMX-JSON and partially in SDMX-XML.
 - VersionableArtefact properties `validFrom` and `validTo` only apply to artefacts that are non-semantically versioned artefacts unless `validFrom` is used to indicate the publication date-time.
-- MaintainableArtefact property `serviceURL` is deprecated. |
+- MaintainableArtefact property `serviceURL` is deprecated.
 - A `Codelist`, may extend other `Codelist`s *only* of the same `Codelist` type. However, extending is not supported for `GeoGridCodelist`s. Unique URN classes are introduced for each Codelist type.
-- Added `validFrom` and `validTo` properties to `Code`s
-- Added `isPartial` property to `DataStructureDefinition`
-- Allow multiple `MetadataStructureDefinitions` to be attached to a `DataStructureDefinition`
+- Added `validFrom` and `validTo` properties to `Code`s.
+- Added `isPartial` property to `DataStructureDefinition`.
+- Allow multiple `MetadataStructureDefinition`s to be attached to a `DataStructureDefinition`.
 - `OrganisationScheme`s and `ProviderScheme`s can now be semantically versioned, except AgencyScheme, which remains non-versioned (thus fixed to version "1.0").
+- `Registrations` allows associating a collection of `DataRegistration`s or `MetadataRegistration`s, which include a reference to a `ProvisionAgreement`, a `Dataflow` or a `DataStructureDefinition` and a `DataSource`, respectively to a `MetadataProvisionAgreement`, a `Metadataflow` or a `MetadataStructureDefinition` and a `MetadataSource`.
+- Abstract artefact `DataSource` with concrete classes `SimpleDatasource` and `QueryDatasource` are replaced by the concrete classes `DataSource` and `MetadataSource` that associate either to one or more `File`s, or to one or more `SdmxApi`s (SDMx-REST APIs). The `sdmxApiVersion`property of `SdmxApi`is expressed as major.minor, without the leading "v" and the patch number (e.g. `1.5`, `2.1` or `2.2`).
 
 Deprecated Maintainable Artefacts
 
