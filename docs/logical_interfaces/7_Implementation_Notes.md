@@ -277,25 +277,24 @@ document.
 
 ### Basic Concepts
 
-A Data Provider has published a new dataset conforming to an existing
-Dataflow (and hence Data Structure Definition). This is implemented as
-either a web-accessible SDMX-ML file, or in a database which has a
-web-services interface capable of responding to an SDMX RESTful query
-with an SDMX-ML data stream.
+A Data Provider has published new data conforming to existing 
+Dataflows (and hence Data Structure Definitions). This is implemented as 
+either a web-accessible SDMX data message file, or in a database which 
+has a web-services interface capable of responding to an SDMX RESTful 
+query.
 
 The Data Provider wishes to make this new data available to one or more
 data collectors in a “pull” scenario, or to make the data available to
-data consumers. To do this, the Data Provider registers the new dataset
+data consumers. To do this, the Data Provider registers the new data
 with one or more SDMX conformant registries that have been configured
 with structural and provisioning metadata. In other words, the registry
-“knows” the Data Provider and “knows” what data flows the data provider
+“knows” the Data Provider and it “knows” what data the data provider
 has agreed to make available.
 
-The same mechanism can be used to report or make available a metadata
-set.
+The same mechanism can be used to report or make available reference metadata.
 
-SDMX-RR supports dataset registration via the
-Registration Request, which can be created by the Data Provider
+An SDMX registry supports dataset registrations via the
+registration request, which can be created by the Data Provider
 (giving the Data Provider maximum control). The registry responds to the
 registration request with a registration response which indicates if the
 registration was successful. In the event of an error, the error
@@ -312,95 +311,56 @@ Schematic of the Objects Concerned with registration
 
 #### Registration Request Model 
 
-The following UML diagram shows the composition of the registration
-request. Each request is made up of one or more Registrations, one per
-dataset to be registered. The Registration can
-optionally have information, which has been extracted from the
-Registration:
+The following UML diagram shows the composition of the `SubmitRegistrationRequest`. It is made up of one or more 
+`RegistrationRequest`s, one per `DataSource` or `MetadataSource` 
+to be registered, thus each of which is either for a 
+`DataRegistration` or a `MetadataRegistration`, both being 
+identified by their `id`. 
 
-- `validFrom`
-- `validTo`
-- `lastUpdated`
+For details on registrations, see the [Information Model Section](../../information_model/information_model/12_Data_Provisioning/)).
 
-The last updated date is useful during the discovery process to make
-sure the client knows which data is freshest.
+The `RegistrationRequest` has an `action` property, which defines whether
+this is a new (append) or updated (replace) registration, or that the
+registration is to be deleted (delete). The `id` property of the 
+registration is only provided for the replace and delete actions, 
+as the Registry will allocate the unique id of the (new) registration. 
+The `action` property can take one of the following values:
 
-The Registration has an action attribute which takes one of the
-following values:
-
-| Action Attribute Value | Behaviour |
+| `action` property value | behaviour |
 | :--- | :--- |
-| Append | Add this Registration to the registry |
-| Replace | Replace the existing Registration with identified by the id in the, Registration of the `SubmitRegistrationRequest` |
-| Delete | Delete the existing Registration identified by the id in the, Registration of the `SubmitRegistrationRequest` |
+| Append | Add this registration to the registry |
+| Replace | Replace the existing registration (identified by the `id`) by the registration contained in the `RegistrationRequest` |
+| Delete | Delete the existing registration (identified by the `id`) by the registration contained in the `RegistrationRequest` |
 
 
 ![](media/sdmx_registry-registration_request.svg)
 /// figure-caption
-Logical Class Diagram of Registration of Data and Metadata
+Logical Class Diagram of Data and Metadata Registration
 ///
-
-The `QueryDatasource` is an abstract class that represents a data
-source, which can understand an API query (i.e., a RESTful query –
-`RESTDatasource`) and respond appropriately. Each data source inherits the
-`dataURL` from `Datasource`, and the `QueryDatasource` has an additional
-URL to locate the specification of the service (`specURL`) to describe how
-to access it. All other supported protocols are assumed to use the
-`SimpleDatasource` URL.
-
-A `SimpleDatasource` is used to reference a physical SDMX-ML file that is
-available at a URL.
-
-The `RegistrationRequest` has an action attribute which defines whether
-this is a new (append) or updated (replace) `Registration`, or that the
-`Registration` is to be deleted (delete). The id is only provided for the
-replace and delete actions, as the Registry will allocate the unique id
-of the (new) `Registration`.
-
-The `Registration` includes attributes that state how a `SimpleDatasource`
-is to be indexed when registered. The Registry registration process must
-act as follows:
-
-Information in the dataset is extracted and made available via the availability 
-REST API as documented in the SDMX
-[Information Model  Section](../../information_model/information_model/11_Constraints.md)). 
-
-| Indexing Required | Registration Process Activity |
-| :--- | :--- |
-| `indexTimeSeries` | Extract all the series keys and create a `KeySet`(s) Constraint. |
-| `indexDataSet` | Extract all the codes and other content of the Key value of the Series Key in a Data Set and create one or more Cube Regions containing Member Selections of Dimension Components of the Constraints model in the SDMX-IM, and the associated Selection Value. |
-| `indexReportingPeriod` | This applies only to a registered dataset. Extract the Reporting Begin and Reporting End from the Header of the Message containing the data set, and create a Reference Period constraint. |
-| `indexAttributes` | **Data Set:** Extract the content of the Attribute Values in a Data Set and create one or more Cube Regions containing Member Selections of Data Attribute Components of the Constraints model in the SDMX-IM, and the associated Selection Value. <br> **Metadata Set:** Indicate the presence of a Reported Attribute by creating one or more Cube Regions containing Member Selections of Metadata Attribute Components of the Constraints model in the SDMX-IM. Note that the content is not stored in the Selection Value. |
-
-
-Constraints that specify the contents of a `QueryDatasource` are
-submitted to the Registry via the structure submission service (i.e.,
-the RESTful API).
-
-The `Registration` must reference the `ProvisionAgreement` to which it relates.
 
 ### Registration Response 
 
-After a registration request has been submitted to the registry, a
-response is returned to the submitter indicating success or failure.
-Given that a registration request can hold many Registrations, then
-there must be a registration status for each `Registration`. The
-`SubmitRegistration` class has a status field, which is either set to
-“Success”, “Warning” or “Failure”.
+After a registration request has been submitted, the registry returns a 
+`RegistrationResponse` with a set of distinct `RegistrationStatus`es 
+(one per registration request submitted), each of which comprise a 
+`StatusMessage` (this is common to all Registry responses) that indicates 
+success or failure in its `status` property. This property is thus either 
+set to “Success”, “Warning” or “Failure”. It is entirely possible when 
+registering a batch of data or metadata sources, that the response will 
+contain some successful and some failed statuses.
 
-If the registration has succeeded, a `Registration` will be returned –
-this holds the Registry-allocated Id of the newly registered
-`Datasource` plus a `Datasource` holding the URL to access the dataset,
-or query service.
+If the registration has succeeded, a `DataRegistration` or 
+`MetadataRegistration` will be returned – this holds the 
+Registry-allocated `id` of the newly registered `Datasource` or 
+`MetadataSource` with the  `Datasource` or `MetadataSource`, that 
+contains the access information to the data (file URL or SDMx Rest API 
+URL).
 
-The `RegistrationResponse` returns set of registration status (one for
-each registration submitted) in terms of a `StatusMessage` (this is common
-to all Registry responses) that indicates success or failure. In the
-event of registration failure, a set of `MessageText` are returned, giving
-the error code and the multilingual error messages that occurred during registration. It is entirely
-possible when registering a batch of datasets, that the response will
-contain some successful and some failed statuses. The logical model for
-the `RegistrationResponse` is shown below:
+In the event of registration failure, the `StatusMessage` contains a set 
+of `MessageText`s, giving the error code and the multilingual error 
+messages that occurred during registration. 
+
+The logical model for the `RegistrationResponse` is shown below:
 
 ![](media/sdmx_registry-registration_response.svg)
 /// figure-caption

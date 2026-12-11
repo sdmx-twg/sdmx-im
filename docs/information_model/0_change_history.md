@@ -479,7 +479,7 @@ Changed Maintainable Artefacts
 - Added `isPartial` property to `DataStructureDefinition`.
 - Allow multiple `MetadataStructureDefinition`s to be attached to a `DataStructureDefinition`.
 - `OrganisationScheme`s and `ProviderScheme`s can now be semantically versioned, except AgencyScheme, which remains non-versioned (thus fixed to version "1.0").
-- `Registrations` allows associating a collection of `DataRegistration`s or `MetadataRegistration`s, which include a reference to a `ProvisionAgreement`, a `Dataflow` or a `DataStructureDefinition` and a `DataSource`, respectively to a `MetadataProvisionAgreement`, a `Metadataflow` or a `MetadataStructureDefinition` and a `MetadataSource`.
+- `Registrations` allows associating a collection of `DataRegistration`s and `MetadataRegistration`s, which include a reference to a `ProvisionAgreement`, a `Dataflow` or a `DataStructureDefinition` and a `DataSource`, respectively to a `MetadataProvisionAgreement`, a `Metadataflow` or a `MetadataStructureDefinition` and a `MetadataSource`.
 - Abstract artefact `DataSource` with concrete classes `SimpleDatasource` and `QueryDatasource` are replaced by the concrete classes `DataSource` and `MetadataSource` that associate either to one or more `File`s, or to one or more `SdmxApi`s (SDMx-REST APIs). The `sdmxApiVersion`property of `SdmxApi`is expressed as major.minor, without the leading "v" and the patch number (e.g. `1.5`, `2.1` or `2.2`).
 
 Deprecated Maintainable Artefacts
