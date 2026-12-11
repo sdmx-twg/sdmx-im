@@ -80,7 +80,7 @@ The purpose of this revision is threefold:
 
 1. The following attributes are added to Maintainable:
     1. `isExternalReference`
-    2. structure URL
+    2. `structureURL`
     3. `serviceURL`
 2. Added Nameable Artefact and moved the Name and Description
     associations from Identifiable Artefact to Nameable Artefact. This
@@ -90,7 +90,7 @@ The purpose of this revision is threefold:
     of Maintainable Artefact – this means that only Maintainable objects
     can be versioned, and objects contained in a maintainable object
     cannot be independently versioned.
-4. Renamed `MaintenanceAgency` to Agency 0 this is its name in the schema
+4. Renamed `MaintenanceAgency` to `Agency`. This is its name in the schema
     and the URN.
 5. Removed abstract class Association as a subclass of Item (as these
     association types are not maintained in Item Schemes). Specific
@@ -418,3 +418,81 @@ Changed Maintainable Artefacts
     - Attachment: removed data source attachments
 - Data Structure new property: Evolving Structure
 - Dataflow new property: Dimension Constraint 
+
+## Version 3.2 - release December 2026
+
+New Maintainable Artefacts
+
+- `VTLExecution`, which specifies how the data of the input VTL Data
+    Sets of a Transformation Scheme are retrieved (`QueryExtraction` or
+    `UrlExtraction`, with their query parameters) and is maintained
+    independently of the Transformation Scheme, so that other
+    organisations can also execute it on their own data
+- `CustomStructureDefinition`s (CSD) and `CustomStructureInstance`s (CSI), 
+    which allow an agency to define and maintain structures
+    of a type that does not exist in the SDMX Information Model. 
+    A custom structure extends the Information Model by naming a new 
+    class, and declaring the properties which a structure of that class has. 
+    A custom structure instance provides the values for the properties defined by the CSD.  
+
+New Identifiable Artefacts
+
+- `VtlDatasetMapping`, which maps a VTL Data Set to a Data Structure
+    Definition, Dataflow or Provision Agreement and replaces the
+    `VtlDataflowMapping`
+
+Changed Maintainable Artefacts
+
+- The VTL Mapping Scheme is simplified and aligned with the SDMX 3
+    model:
+    - all the VTL mappings have the VTL alias (`vtlAlias`) and the URN
+        of the mapped SDMX artefact (`sdmxUrn`)
+    - the `VtlDatasetMapping` has the mandatory `isInput` attribute
+    - the Basic mapping is the only mapping method
+    - the references to SDMX artefacts written in the VTL statements
+        through their URN or an abbreviation of their URN are deprecated
+        in favour of the aliases of the VTL mappings
+    - deprecated: `VtlDataflowMapping`, `VtlConceptMapping`, the
+        attributes `dataflowAlias`, `codelistAlias` and `conceptAlias`,
+        the mapping methods (`toVtlMappingMethod`,
+        `fromVtlMappingMethod`) and the subspace and superspace classes
+        (`ToVtlSubspace`, `ToVtlSpaceKey`, `FromVtlSuperspace`,
+        `FromVtlSpaceKey`)
+- The `vtlVersion` is mandatory in the Transformation Scheme, Ruleset
+    Scheme and User Defined Operator Scheme
+- A Ruleset can also define a VTL 2.2 viral propagation (`rulesetType`
+    “viral”), which makes viral the Attributes it applies to
+- The Transformation Scheme references all the other schemes used by
+    the VTL program
+- The associations of the Ruleset Scheme and of the User Defined
+    Operator Scheme with the VTL Mapping Scheme, and of the User Defined
+    Operator Scheme with the Ruleset Scheme, are deprecated, as the
+    execution of the Transformation Scheme detects any missing definition
+- The associations of the Transformation Scheme with the Name
+    Personalisation Scheme and the Custom Type Scheme are deprecated
+- Annotation's `url`(s) are replaced by `+links`, which aligns with the HATEOS principles. This was already available in SDMX-JSON.
+- IdentifiableArtefact's property `uri` is replaced by `+links`, which aligns with the HATEOS principles. This was already available in SDMX-JSON and partially in SDMX-XML.
+- VersionableArtefact properties `validFrom` and `validTo` only apply to artefacts that are non-semantically versioned artefacts unless `validFrom` is used to indicate the publication date-time.
+- MaintainableArtefact property `serviceURL` is deprecated.
+- A `Codelist`, may extend other `Codelist`s *only* of the same `Codelist` type. However, extending is not supported for `GeoGridCodelist`s. Unique URN classes are introduced for each Codelist type.
+- Added `validFrom` and `validTo` properties to `Code`s.
+- Added `isPartial` property to `DataStructureDefinition`.
+- Allow multiple `MetadataStructureDefinition`s to be attached to a `DataStructureDefinition`.
+- `OrganisationScheme`s and `ProviderScheme`s can now be semantically versioned, except AgencyScheme, which remains non-versioned (thus fixed to version "1.0").
+- `Registrations` allows associating a collection of `DataRegistration`s and `MetadataRegistration`s, which include a reference to a `ProvisionAgreement`, a `Dataflow` or a `DataStructureDefinition` and a `DataSource`, respectively to a `MetadataProvisionAgreement`, a `Metadataflow` or a `MetadataStructureDefinition` and a `MetadataSource`.
+- Abstract artefact `DataSource` with concrete classes `SimpleDatasource` and `QueryDatasource` are replaced by the concrete classes `DataSource` and `MetadataSource` that associate either to one or more `File`s, or to one or more `SdmxApi`s (SDMx-REST APIs). The `sdmxApiVersion`property of `SdmxApi`is expressed as major.minor, without the leading "v" and the patch number (e.g. `1.5`, `2.1` or `2.2`).
+
+Deprecated Maintainable Artefacts
+
+- Name Personalisation Scheme, together with its items (Name
+    Personalisation), as the names assigned by default by the VTL
+    operators can be changed in the VTL program (e.g. with the `rename`
+    clause)
+- Custom Type Scheme, together with its items (Custom Type), as the
+    default conversions between VTL and SDMX data types apply, unless
+    overridden by the representation defined in the Data Structure
+    Definition, and explicit conversions use the VTL `cast` operator
+
+The conversion of the existing VTL definitions based on the deprecated
+constructs is described in the Section
+[“Conversion of definitions based on deprecated constructs” in the SDMX Technical Notes](../../technical_notes/technical_notes/11_Validation_and_Transformation_Language__VTL_.md#conversion-of-definitions-based-on-deprecated-constructs).

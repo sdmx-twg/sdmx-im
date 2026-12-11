@@ -14,4 +14,5 @@ nav:
 - Transforming Between Versions of SDMX: technical_notes/10_Transforming_between_versions_of_SDMX.md
 - Validation and Transformation Language: technical_notes/11_Validation_and_Transformation_Language__VTL_.md
 - Structure Mapping: technical_notes/12_Structure_Mapping.md
-- ANNEX Semantic Versioning: technical_notes/13_ANNEX_Semantic_Versioning.md
+- Custom Structures: technical_notes/13_Custom_Structures.md
+- ANNEX Semantic Versioning: technical_notes/14_ANNEX_Semantic_Versioning.md
