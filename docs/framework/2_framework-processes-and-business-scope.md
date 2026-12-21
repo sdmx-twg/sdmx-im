@@ -193,7 +193,7 @@ The formal objects in the information model are presented schematically
 in Figure 1, and are discussed in more detail elsewhere in this
 document.
 
-![](./media/image2.png){ height="850" }
+![](./media/sdmx_framework.svg){ height="850" }
 /// figure-caption
 High Level Schematic of Major Artefacts in the SDMX 3.0
 Information Model
@@ -435,6 +435,15 @@ includes:
     meant to be executed together (in the same run) and may contain any
     number of transformations in order to produce any number of results.
     Thus, a transformation scheme can be considered as a VTL 'program'.
+    The data sets and value domains used by the transformations are
+    mapped to SDMX artefacts (data structure definitions, dataflows,
+    provision agreements and codelists) through a VTL mapping scheme.
+- **VTL Execution:** A VTL execution specifies where the data of the
+    input data sets of a transformation scheme are retrieved from, for
+    example through queries to SDMX web services. It is maintained
+    independently of the transformation scheme, so that an organisation
+    can also execute the transformation schemes of other organisations on
+    its own data.
 
 ## SDMX Registry Services
 
@@ -512,7 +521,7 @@ package exchanged data; for describing web services to one another, to
 allow for easy integration into applications that use other web services
 as data resources.
 
-Version 3.1 has standardized on RESTful web services with a OpenAPI
+Since version 3.0, SDMX has standardized on RESTful web services with a OpenAPI
 specification published on the [SDMX Technical Working Group's GitHub
 repository](https://github.com/sdmx-twg). There are five 'resources':
 
